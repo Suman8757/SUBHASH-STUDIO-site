@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subhash Kumar | VFX, CGI & Video Editing Portfolio</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --neon-blue: #00f2fe;
+            --neon-purple: #4facfe;
+            --text-main: #ffffff;
+            --text-muted: #8b8b9f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-purple);
+            border-radius: 4px;
+        }
+
+        /* 3D Glassmorphism Reusable Style */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 12px 40px 0 rgba(0, 242, 254, 0.1);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(10, 10, 15, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Sections General */
+        section {
+            padding: 120px 8% 60px 8%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 50%, rgba(79, 172, 254, 0.1) 0%, transparent 60%);
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: #000;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(0, 242, 254, 0.6);
+        }
+
+        /* Grid System for Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .media-container {
+            width: 100%;
+            height: 240px;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px 12px 0 0;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--neon-blue);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .project-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Timeline / Workflow Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: transparent;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg-color);
+            border: 3px solid var(--neon-blue);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -8px; }
+
+        .timeline-content {
+            padding: 20px;
+            position: relative;
+            border-radius: 12px;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .social-icons a {
+            font-size: 24px;
+            color: var(--text-main);
+            margin-right: 20px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--neon-purple);
+            transform: translateY(-3px);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+        }
+
+        button[type="submit"] {
+            padding: 15px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 20px 5%; }
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 40px; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item.right { left: 0; }
+            .timeline-item::after { left: 22px; }
+            .left::after { left: 22px; }
+            .contact-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">SUBHASH.STUDIO</div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#vfx-cgi">VFX & CGI</a></li>
+            <li><a href="#video-editing">Video Editing</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>CGI ARTIST & <span>VFX COMPOSITOR</span></h1>
+            <p>Bringing Imagination into Reality through Cinematic Visuals, 3D Realism & High-End Edits.</p>
+            <a href="#vfx-cgi" class="cta-btn">Explore Projects</a>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" style="background: radial-gradient(circle at 90% 20%, rgba(79, 172, 254, 0.05) 0%, transparent 50%); min-height: auto; padding-top: 60px; padding-bottom: 60px;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 class="section-title">About Me</h2>
+            <h3 style="font-size: 24px; color: var(--neon-blue); margin-bottom: 20px; letter-spacing: 1px;">Hi, I'm Subhash Kumar</h3>
+            <p style="color: var(--text-main); font-size: 16px; line-height: 1.8; margin-bottom: 20px; letter-spacing: 0.5px;">
+                I am a passionate **VFX Compositor, CGI Artist, and Video Editor** with over **2 years of hands-on experience** in crafting high-impact visual stories. My expertise lies in blending real-world footage with advanced 3D environments, particle simulations, and seamless compositing to bring imagination into reality.
+            </p>
+            <p style="color: var(--text-muted); font-size: 15px; line-height: 1.8; margin-bottom: 30px;">
+                Whether it's high-energy video editing, detailed 3D modeling, or cinematic visual effects breakdowns, I focus on delivering top-tier quality that grips the audience from the very first frame. I constantly push the boundaries of digital art to turn creative concepts into unforgettable visual experiences.
+            </p>
+            
+            <!-- Experience & Skills Badges -->
+            <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                <span style="padding: 8px 18px; background: rgba(0, 242, 254, 0.1); border: 1px solid var(--neon-blue); border-radius: 20px; font-size: 13px; color: var(--neon-blue); font-weight: 600; letter-spacing: 1px;">
+                    <i class="fa-solid fa-briefcase" style="margin-right: 8px;"></i> 2+ YEARS EXPERIENCE
+                </span>
+                <span style="padding: 8px 18px; background: rgba(79, 172, 254, 0.1); border: 1px solid var(--neon-purple); border-radius: 20px; font-size: 13px; color: var(--neon-purple); font-weight: 600; letter-spacing: 1px;">
+                    <i class="fa-solid fa-cube" style="margin-right: 8px;"></i> 3D & CGI
+                </span>
+                <span style="padding: 8px 18px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 20px; font-size: 13px; color: var(--text-main); font-weight: 600; letter-spacing: 1px;">
+                    <i class="fa-solid fa-film" style="margin-right: 8px;"></i> VIDEO EDITING
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- VFX & CGI Portfolio Section -->
+    <section id="vfx-cgi">
+        <h2 class="section-title">VFX & CGI Showcase</h2>
+        <div class="portfolio-grid">
+            
+            <!-- Project 1: Shiva Magic/Fire Breakdown -->
+            <div class="project-card glass-card">
+                <div class="media-container">
+                    <video controls preload="metadata">
+                        <source src="shiva_vfx_breakdown.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="project-info">
+                    <span class="project-tag">VFX Compositing / Simulations</span>
+                    <h3>Shiva: Fire Magic VFX Breakdown</h3>
+                    <p>Live-action shooting integrated with custom fire simulations, multiple element assets, dynamic chroma keying, and high-end cinematic color matching.</p>
+                </div>
+            </div>
+
+            <!-- Project 2: 3D Phone and Illusion Effects -->
+            <div class="project-card glass-card">
+                <div class="media-container">
+                    <video controls preload="metadata">
+                        <source src="3d_phone_illusion.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="project-info">
+                    <span class="project-tag">3D Animating & Modeling</span>
+                    <h3>3D Workspace Phone Illusion</h3>
+                    <p>Realistic 3D model of a smartphone rendered on a desktop workstation. Features dynamic phone mechanism screen flips throwing out custom 3D car models.</p>
+                </div>
+            </div>
+
+            <!-- Project 3: Street CGI Composite -->
+            <div class="project-card glass-card">
+                <div class="media-container">
+                    <video controls preload="metadata">
+                        <source src="street_cgi_composite.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="project-info">
+                    <span class="project-tag">Matchmoving / Environment CGI</span>
+                    <h3>Urban Realism & Asset Pop</h3>
+                    <p>Ground tracking and seamless matching of CGI assets on public roads. Clean manhole physics integration releasing high-fidelity 3D assets.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Video Editing Portfolio Section -->
+    <section id="video-editing" style="background: radial-gradient(circle at 10% 80%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);">
+        <h2 class="section-title">Video Editing & Cinematics</h2>
+        <div class="portfolio-grid">
+            
+            <!-- Project 4: Car Automotive Beat Sync -->
+            <div class="project-card glass-card">
+                <div class="media-container">
+                    <video controls preload="metadata">
+                        <source src="car_automotive_edit.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="project-info">
+                    <span class="project-tag">Automotive Editing / Grading</span>
+                    <h3>Car Cinematic Beat-Match</h3>
+                    <p>Snappy, energetic frame cuts synced seamlessly with clean audio cues. Enhances curves, sleek reflections, and premium color correction.</p>
+                </div>
+            </div>
+
+            <!-- Project 5: Superhero Action Trick Shots -->
+            <div class="project-card glass-card">
+                <div class="media-container">
+                    <video controls preload="metadata">
+                        <source src="action_trick_shot.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="project-info">
+                    <span class="project-tag">Action Editing / Speed Ramps</span>
+                    <h3>Speed Force & Action Ramping</h3>
+                    <p>Precise velocity control and masking transitions to create an impactful superhero teleportation and high-speed motion profile.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Workflow Section -->
+    <section id="workflow">
+        <h2 class="section-title">My Creative Process</h2>
+        <div class="timeline">
+            <div class="timeline-item left">
+                <div class="timeline-content glass-card">
+                    <h3 style="color: var(--neon-blue); margin-bottom: 5px;">01. Concept & Shoot</h3>
+                    <p>Capturing raw plates on location, setting up tracking markers, and designing the core composition layout.</p>
+                </div>
+            </div>
+            <div class="timeline-item right">
+                <div class="timeline-content glass-card">
+                    <h3 style="color: var(--neon-purple); margin-bottom: 5px;">02. 3D Elements & Modeling</h3>
+                    <p>Sculpting realistic assets in software, texturing, and preparing accurate lighting matches.</p>
+                </div>
+            </div>
+            <div class="timeline-item left">
+                <div class="timeline-content glass-card">
+                    <h3 style="color: var(--neon-blue); margin-bottom: 5px;">03. Compositing & Chroma</h3>
+                    <p>Merging everything seamlessly inside the green screen plate, managing rotoscopes, and tracking details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Let's Create <br><span>Something Epic</span></h2>
+                <p>Have an idea for a high-end CGI project, VFX shot, or outstanding video edit? Drop a message, and let's bring it to life.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="contact-form glass-card" style="padding: 30px;">
+                <form action="https://formspree.io/f/mnjkqlrd" method="POST">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea rows="5" name="message" placeholder="Tell me about your project..." required></textarea>
+                    <button type="submit">Send Proposal</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 SUBHASH Studio. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Interactivity Script -->
+    <script>
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').slice(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
